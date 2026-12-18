@@ -1,6 +1,6 @@
 <img width="3888" height="1097" alt="STCR_NPVW2025-18" src="https://github.com/user-attachments/assets/bb3dab24-4dd5-42d8-99e8-0812c9dccbaa"> 
 <h1 align=center>hallo, name's steb.</h1>
 
-tech nerd that makes wonky _boop-beep_ stuff, niche mods for games that never sees the light of day, codebases for my artworks, automations, and anything in between.
+tech nerd, part time linguist that makes wonky _boop-beep_ stuff, niche mods for games that never sees the light of day, codebases for my artworks, automations, and anything in between.
 
 ..but seriously, you should check out [this repo](https://github.com/steb-git/custom-game-activity) if that's what you're looking for.
