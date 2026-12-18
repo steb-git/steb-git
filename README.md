@@ -5,3 +5,5 @@
 sophomore tech nerd, part time educator+linguist, lensman that makes wonky _boop-beep_ stuff, niche mods using reverse engineering for games that never sees the light of day, codebases for my artworks, automations, and anything in between.
 
 ..but seriously, you should check out [this repo](https://github.com/steb-git/custom-game-activity) if that's what you're looking for.
+
+<p><sub>Connections open.</sub></p>
