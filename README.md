@@ -1,16 +1,13 @@
 <p align=right>
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/steb-git/steb-git/main/header-dark.svg">
-    <img align=left alt="hallo, name's steb." src="https://raw.githubusercontent.com/steb-git/steb-git/main/header-light.svg">
-  </picture>
   <img align=top alt="" src="https://raw.githubusercontent.com/steb-git/steb-git/main/header-spacer.svg">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/steb-git/steb-git/main/camera-dark.svg">
     <img align=absbottom alt="CANON EOS 1000D, f/3.5, 1/500, ISO 800" src="https://raw.githubusercontent.com/steb-git/steb-git/main/camera-light.svg">
   </picture>
-</p>
-
-<p>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/steb-git/steb-git/main/header-dark.svg">
+    <img align=left alt="hallo, name's steb." src="https://raw.githubusercontent.com/steb-git/steb-git/main/header-light.svg">
+  </picture>
 <img width="3772" height="1064" alt="STCR_NPVW2025-18" src="https://raw.githubusercontent.com/steb-git/steb-git/main/STCR_NPVW2025-18.jpg">
 <a href="https://www.last.fm/user/the_steb">
   <picture>
@@ -20,7 +17,7 @@
 </a>
 </p>
 
-<p align=justify>sophomore tech nerd, part time edu&shy;cator+&#8203;linguist, lensman that makes wonky <i>boop-beep</i> stuff, niche mods using reverse engineering for games that never sees the light of day, code&shy;bases for my artworks, auto&shy;mations, and anything in between.</p>
+sophomore tech nerd, part time educator+linguist, lensman that makes wonky _boop-beep_ stuff, niche mods using reverse engineering for games that never sees the light of day, codebases for my artworks, automations, and anything in between.
 
 <p>
   <sub>..but seriously, you should check out <a href="https://github.com/steb-git/custom-game-activity">this repo</a> if that's what you're looking for.</sub>
