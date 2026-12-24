@@ -8,7 +8,11 @@ import { pathToFileURL } from "node:url";
 const USER = "the_steb";
 const SOURCE = `https://lastfm-recently-played.jeffreyca.workers.dev/svg?user=${USER}&count=1&header=0&profile=off&art=0`;
 
-const SONG_SECONDS = 180;
+const SONG_SECONDS = 240;
+
+// The squiggle in the played part: height of each bump and length of one full wave, in px.
+const BUMP = 1.5;
+const WAVE = 16;
 
 const THEMES = {
   dark: { text: "#e6edf3", dim: "#9198a1", line: "#3d444d" },
@@ -48,6 +52,10 @@ export function ago(ms) {
   return `${Math.floor(minutes / 1440)}d`;
 }
 
+// One long wave; the played part shows as much of it as it needs.
+const squiggle = (color, length = 1600) =>
+  `<div class="w"><svg xmlns="http://www.w3.org/2000/svg" width="${length}" height="10"><path d="M1 5q${WAVE / 4} ${-2 * BUMP} ${WAVE / 2} 0${`t${WAVE / 2} 0`.repeat((2 * length) / WAVE - 1)}" fill="none" stroke="${color}" stroke-width="2" stroke-linecap="round"/></svg></div>`;
+
 export function render(track, theme, now = Date.now()) {
   const c = THEMES[theme] ?? THEMES.dark;
   const song = track ? `${track.artist} - ${track.title}` : "last.fm isn't answering";
@@ -78,9 +86,11 @@ export function render(track, theme, now = Date.now()) {
 /* phones: leave the room to the song name */
 @media (max-width:480px){.o{display:none}}
 ${playing ? `@keyframes p{from{width:0}to{width:100%}}
-.f{animation:p ${SONG_SECONDS}s linear -${start}s infinite;animation-delay:random(-${latest}s,0s)}
+.f{background:none;animation:p ${SONG_SECONDS}s linear -${start}s infinite;animation-delay:random(-${latest}s,0s)}
+.w{position:absolute;left:0;top:-4px;width:100%;height:10px;overflow:hidden}
+.w svg{display:block}
 ` : ""}</style>
-<foreignObject width="100%" height="24"><div xmlns="http://www.w3.org/1999/xhtml" class="b${playing ? "" : " d"}"><svg xmlns="http://www.w3.org/2000/svg" width="11" height="12" style="flex:none"><path d="M1.5 1.5 9.5 6l-8 4.5z" fill="none" stroke="${c.text}" stroke-width="1.5" stroke-linejoin="round"/></svg><span class="s">${escapeXml(song)}</span><div class="l"><div class="f"><div class="k"></div></div><div class="u"></div></div><span class="t">${status.replace(" on last.fm", '<span class="o"> on last.fm</span>')}</span></div></foreignObject>
+<foreignObject width="100%" height="24"><div xmlns="http://www.w3.org/1999/xhtml" class="b${playing ? "" : " d"}"><svg xmlns="http://www.w3.org/2000/svg" width="11" height="12" style="flex:none"><path d="M1.5 1.5 9.5 6l-8 4.5z" fill="none" stroke="${c.text}" stroke-width="1.5" stroke-linejoin="round"/></svg><span class="s">${escapeXml(song)}</span><div class="l"><div class="f">${playing ? squiggle(c.text) : ""}<div class="k"></div></div><div class="u"></div></div><span class="t">${status.replace(" on last.fm", '<span class="o"> on last.fm</span>')}</span></div></foreignObject>
 </svg>`;
 }
 
