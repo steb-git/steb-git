@@ -8,7 +8,7 @@
     <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/steb-git/steb-git/main/header-dark.svg">
     <img align=left alt="hallo, name's steb." src="https://raw.githubusercontent.com/steb-git/steb-git/main/header-light.svg">
   </picture>
-<img width="3772" height="1064" alt="STCR_NPVW2025-18" src="https://raw.githubusercontent.com/steb-git/steb-git/main/STCR_NPVW2025-18.jpg">
+<a href="https://raw.githubusercontent.com/steb-git/steb-git/main/STCR_NPVW2025-18.jpg"><picture><source media="(max-width: 767px)" srcset="https://raw.githubusercontent.com/steb-git/steb-git/main/STCR_NPVW2025-18-phone.svg"><img width="3772" height="1064" alt="STCR_NPVW2025-18" src="https://raw.githubusercontent.com/steb-git/steb-git/main/STCR_NPVW2025-18.svg"></picture></a>
 <a href="https://www.last.fm/user/the_steb">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/steb-git/steb-git/now-playing/dark.svg">
