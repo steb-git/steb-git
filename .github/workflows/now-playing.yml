@@ -1,0 +1,33 @@
+name: now playing
+
+on:
+  schedule:
+    - cron: "3-58/5 * * * *"
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [".github/**"]
+
+permissions:
+  contents: write
+
+concurrency: now-playing
+
+jobs:
+  draw:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+      - run: node .github/now-playing.mjs out
+      # The images live alone on their own branch, always as one commit, so main stays clean.
+      - name: publish
+        run: |
+          [ -f out/dark.svg ] || exit 0
+          if git fetch -q --depth=1 origin now-playing && git show FETCH_HEAD:dark.svg | cmp -s - out/dark.svg; then
+            echo "nothing new"; exit 0
+          fi
+          git switch -q --orphan now-playing
+          mv out/*.svg . && git add dark.svg light.svg
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -qm "now playing"
+          git push -qf origin now-playing
