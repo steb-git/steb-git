@@ -56,25 +56,31 @@ export function render(track, theme, now = Date.now()) {
     : Number.isNaN(track.playedAt) ? "played recently on last.fm"
     : `played ${ago(now - track.playedAt)} ago on last.fm`;
   const playing = Boolean(track?.playing);
+  const latest = Math.round(SONG_SECONDS * 0.8);
+  const start = Math.floor(Math.random() * (latest + 1));
   // The seekbar is fake: Last.fm doesn't share the position or length, so every song gets
   // SONG_SECONDS from start to end, then it starts over.
+  // It begins at a random spot: a new one per page load where the browser knows CSS random(),
+  // otherwise a new one per redraw.
   // No viewBox: the text keeps its size and only the seekbar stretches.
   return `<svg xmlns="http://www.w3.org/2000/svg" width="100%" height="24" role="img" aria-label="${escapeXml(`${song} ${status}`.trim())}">
 <style>
 @font-face{font-family:Inter;src:url("data:font/woff2;base64,${INTER}") format("woff2")}
 .b{display:flex;align-items:center;gap:10px;height:24px;font:13px/24px Inter,-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif;color:${c.text};white-space:nowrap}
 .s{min-width:0;overflow:hidden;text-overflow:ellipsis}
-.l{flex:1 0 40px;height:2px;border-radius:1px;background:${c.line};position:relative}
-.f{position:absolute;left:0;top:0;height:2px;border-radius:1px;background:${c.text};width:${playing ? "40%" : "100%"}}
+.l{flex:1 0 40px;height:2px;display:flex}
+.f{position:relative;flex:none;border-radius:1px;background:${c.text};width:${playing ? "40%" : "100%"}}
+/* like Material 3: a gap between the dot and the unplayed part */
+.u{flex:1;min-width:0;margin-left:8px;border-radius:1px;background:${c.line}}
 .k{position:absolute;right:-4px;top:-3px;width:8px;height:8px;border-radius:50%;background:${c.text}}
 .t{color:${c.dim};font-size:12px;flex:none}
 .d .f,.d .k{background:${c.dim}}
 /* phones: leave the room to the song name */
 @media (max-width:480px){.o{display:none}}
 ${playing ? `@keyframes p{from{width:0}to{width:100%}}
-.f{animation:p ${SONG_SECONDS}s linear infinite}
+.f{animation:p ${SONG_SECONDS}s linear -${start}s infinite;animation-delay:random(-${latest}s,0s)}
 ` : ""}</style>
-<foreignObject width="100%" height="24"><div xmlns="http://www.w3.org/1999/xhtml" class="b${playing ? "" : " d"}"><svg xmlns="http://www.w3.org/2000/svg" width="11" height="12" style="flex:none"><path d="M1.5 1.5 9.5 6l-8 4.5z" fill="none" stroke="${c.text}" stroke-width="1.5" stroke-linejoin="round"/></svg><span class="s">${escapeXml(song)}</span><div class="l"><div class="f"><div class="k"></div></div></div><span class="t">${status.replace(" on last.fm", '<span class="o"> on last.fm</span>')}</span></div></foreignObject>
+<foreignObject width="100%" height="24"><div xmlns="http://www.w3.org/1999/xhtml" class="b${playing ? "" : " d"}"><svg xmlns="http://www.w3.org/2000/svg" width="11" height="12" style="flex:none"><path d="M1.5 1.5 9.5 6l-8 4.5z" fill="none" stroke="${c.text}" stroke-width="1.5" stroke-linejoin="round"/></svg><span class="s">${escapeXml(song)}</span><div class="l"><div class="f"><div class="k"></div></div><div class="u"></div></div><span class="t">${status.replace(" on last.fm", '<span class="o"> on last.fm</span>')}</span></div></foreignObject>
 </svg>`;
 }
 
