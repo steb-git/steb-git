@@ -2,7 +2,7 @@ import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { pathToFileURL } from "node:url";
 
 // One-line now playing bar for the GitHub profile README:
-//   |> Artist - Title  ----o--------------  playing now / played 5m ago
+//   |> Artist - Title  ----o--------------  playing now / played 5m ago on last.fm
 // The track comes from JeffreyCA's Last.fm widget, so no API key is needed.
 
 const USER = "the_steb";
@@ -53,8 +53,8 @@ export function render(track, theme, now = Date.now()) {
   const song = track ? `${track.artist} - ${track.title}` : "last.fm isn't answering";
   const status = !track ? ""
     : track.playing ? "playing now on last.fm"
-    : Number.isNaN(track.playedAt) ? "played recently"
-    : `played ${ago(now - track.playedAt)} ago`;
+    : Number.isNaN(track.playedAt) ? "played recently on last.fm"
+    : `played ${ago(now - track.playedAt)} ago on last.fm`;
   const playing = Boolean(track?.playing);
   // The seekbar is fake: Last.fm doesn't share the position or length, so every song gets
   // SONG_SECONDS from start to end, then it starts over.
