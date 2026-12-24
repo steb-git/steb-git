@@ -114,14 +114,14 @@ export function render(track, theme, now = Date.now()) {
 .t{color:${c.dim};flex:none}
 .q{font-size:12px;line-height:1}
 .d .f,.d .k{background:${c.dim}}
-/* phones: leave the room to the song name */
+/* phones: only the song name, so it fits */
 @media (max-width:480px){.o{display:none}}
 ${playing ? `@keyframes p{from{transform:translateX(0)}to{transform:translateX(100%)}}
 .m{animation:p ${SONG_SECONDS}s linear -${start}s infinite;animation-delay:random(-${latest}s,0s)}
 @keyframes w{to{transform:translateX(${WAVE}px)}}
 .w image{animation:w ${FLOW}s linear infinite}
 ` : ""}</style>
-<foreignObject width="100%" height="24"><div xmlns="http://www.w3.org/1999/xhtml" class="b${playing ? "" : " d"}"><svg class="a" xmlns="http://www.w3.org/2000/svg" width="11" height="12" style="flex:none"><path d="M1.5 1.5 9.5 6l-8 4.5z" fill="none" stroke="${c.text}" stroke-width="1.5" stroke-linejoin="round"/></svg><span class="s">${escapeXml(song)}</span><div class="l"><div class="m">${playing ? squiggle(c.text) : '<div class="f"></div>'}<div class="k"></div><div class="u"></div></div></div><span class="t"><span class="q">${status.replace(" on last.fm", '<span class="o"> on last.fm</span>')}</span></span></div></foreignObject>
+<foreignObject width="100%" height="24"><div xmlns="http://www.w3.org/1999/xhtml" class="b${playing ? "" : " d"}"><svg class="a" xmlns="http://www.w3.org/2000/svg" width="11" height="12" style="flex:none"><path d="M1.5 1.5 9.5 6l-8 4.5z" fill="none" stroke="${c.text}" stroke-width="1.5" stroke-linejoin="round"/></svg><span class="s">${track ? `<span class="o">${escapeXml(track.artist)} - </span>${escapeXml(track.title)}` : escapeXml(song)}</span><div class="l"><div class="m">${playing ? squiggle(c.text) : '<div class="f"></div>'}<div class="k"></div><div class="u"></div></div></div><span class="t"><span class="q">${status.replace(" on last.fm", '<span class="o"> on last.fm</span>')}</span></span></div></foreignObject>
 </svg>`;
 }
 
