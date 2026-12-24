@@ -23,5 +23,5 @@
     <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/steb-git/steb-git/main/connections-dark.svg">
     <img align=right alt="Connections open." src="https://raw.githubusercontent.com/steb-git/steb-git/main/connections-light.svg">
   </picture>
-  ..but seriously, you should check out <a href="https://github.com/steb-git/custom-game-activity">this repo</a> if that's what you're looking for.
+  <sub>..but seriously, you should check out <a href="https://github.com/steb-git/custom-game-activity">this repo</a> if that's what you're looking for.</sub>
 </p>
