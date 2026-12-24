@@ -100,7 +100,9 @@ export function render(track, theme, now = Date.now()) {
 @font-face{font-family:Inter;src:url("data:font/woff2;base64,${INTER}") format("woff2")}
 .b{display:flex;align-items:center;gap:10px;height:24px;font:13px/24px Inter,-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif;color:${c.text};white-space:nowrap}
 .s{min-width:0;overflow:hidden;text-overflow:ellipsis}
-.l{flex:1 0 40px;height:10px;position:relative;overflow:hidden}
+/* the arrow and the line sit in the middle of the small letters, a bit below the middle of the bar */
+.a,.l{position:relative;top:1.4px}
+.l{flex:1 0 40px;height:10px;overflow:hidden}
 /* .m holds the dot with a line on each side and slides as one piece: growing a width hops pixel by pixel */
 .m{position:absolute;left:4px;right:4px;top:0;height:10px;transform:translateX(100%)}
 .f,.u{position:absolute;top:4px;height:2px;width:200%;border-radius:1px}
@@ -109,7 +111,8 @@ export function render(track, theme, now = Date.now()) {
 .u{left:8px;background:${c.line}}
 .w{position:absolute;right:100%;top:0;display:block}
 .k{position:absolute;left:-4px;top:1px;width:8px;height:8px;border-radius:50%;background:${c.text}}
-.t{color:${c.dim};font-size:12px;flex:none}
+.t{color:${c.dim};flex:none}
+.q{font-size:12px;line-height:1}
 .d .f,.d .k{background:${c.dim}}
 /* phones: leave the room to the song name */
 @media (max-width:480px){.o{display:none}}
@@ -118,7 +121,7 @@ ${playing ? `@keyframes p{from{transform:translateX(0)}to{transform:translateX(1
 @keyframes w{to{transform:translateX(${WAVE}px)}}
 .w image{animation:w ${FLOW}s linear infinite}
 ` : ""}</style>
-<foreignObject width="100%" height="24"><div xmlns="http://www.w3.org/1999/xhtml" class="b${playing ? "" : " d"}"><svg xmlns="http://www.w3.org/2000/svg" width="11" height="12" style="flex:none"><path d="M1.5 1.5 9.5 6l-8 4.5z" fill="none" stroke="${c.text}" stroke-width="1.5" stroke-linejoin="round"/></svg><span class="s">${escapeXml(song)}</span><div class="l"><div class="m">${playing ? squiggle(c.text) : '<div class="f"></div>'}<div class="k"></div><div class="u"></div></div></div><span class="t">${status.replace(" on last.fm", '<span class="o"> on last.fm</span>')}</span></div></foreignObject>
+<foreignObject width="100%" height="24"><div xmlns="http://www.w3.org/1999/xhtml" class="b${playing ? "" : " d"}"><svg class="a" xmlns="http://www.w3.org/2000/svg" width="11" height="12" style="flex:none"><path d="M1.5 1.5 9.5 6l-8 4.5z" fill="none" stroke="${c.text}" stroke-width="1.5" stroke-linejoin="round"/></svg><span class="s">${escapeXml(song)}</span><div class="l"><div class="m">${playing ? squiggle(c.text) : '<div class="f"></div>'}<div class="k"></div><div class="u"></div></div></div><span class="t"><span class="q">${status.replace(" on last.fm", '<span class="o"> on last.fm</span>')}</span></span></div></foreignObject>
 </svg>`;
 }
 
