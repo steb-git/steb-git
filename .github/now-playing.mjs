@@ -69,10 +69,12 @@ export function render(track, theme, now = Date.now()) {
 .k{position:absolute;right:-4px;top:-3px;width:8px;height:8px;border-radius:50%;background:${c.text}}
 .t{color:${c.dim};font-size:12px;flex:none}
 .d .f,.d .k{background:${c.dim}}
+/* phones: leave the room to the song name */
+@media (max-width:480px){.o{display:none}}
 ${playing ? `@keyframes p{from{width:0}to{width:100%}}
 .f{animation:p ${SONG_SECONDS}s linear infinite}
 ` : ""}</style>
-<foreignObject width="100%" height="24"><div xmlns="http://www.w3.org/1999/xhtml" class="b${playing ? "" : " d"}"><svg xmlns="http://www.w3.org/2000/svg" width="11" height="12" style="flex:none"><path d="M1.5 1.5 9.5 6l-8 4.5z" fill="none" stroke="${c.text}" stroke-width="1.5" stroke-linejoin="round"/></svg><span class="s">${escapeXml(song)}</span><div class="l"><div class="f"><div class="k"></div></div></div><span class="t">${status}</span></div></foreignObject>
+<foreignObject width="100%" height="24"><div xmlns="http://www.w3.org/1999/xhtml" class="b${playing ? "" : " d"}"><svg xmlns="http://www.w3.org/2000/svg" width="11" height="12" style="flex:none"><path d="M1.5 1.5 9.5 6l-8 4.5z" fill="none" stroke="${c.text}" stroke-width="1.5" stroke-linejoin="round"/></svg><span class="s">${escapeXml(song)}</span><div class="l"><div class="f"><div class="k"></div></div></div><span class="t">${status.replace(" on last.fm", '<span class="o"> on last.fm</span>')}</span></div></foreignObject>
 </svg>`;
 }
 
