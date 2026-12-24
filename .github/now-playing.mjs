@@ -1,4 +1,4 @@
-import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
 import { pathToFileURL } from "node:url";
 import { crc32, deflateSync } from "node:zlib";
 
@@ -128,13 +128,18 @@ ${playing ? `@keyframes p{from{transform:translateX(0)}to{transform:translateX(1
 // node now-playing.mjs <output folder>
 // Exits with 3 when nothing has played for a while, so the refresh loop can stop.
 const QUIET_AFTER = 15 * 60000;
+const REDRAW = 175000;
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   const out = process.argv[2] ?? "out";
-  const res = await fetch(SOURCE, { signal: AbortSignal.timeout(20000) }).catch(() => null);
+  // The time in the address skips the widget's cache, which can be minutes behind.
+  const res = await fetch(`${SOURCE}&t=${Date.now()}`, { signal: AbortSignal.timeout(20000) }).catch(() => null);
   const track = res?.ok ? parseTrack(await res.text()) : null;
   if (track) {
     mkdirSync(out, { recursive: true });
-    for (const theme of Object.keys(THEMES)) writeFileSync(`${out}/${theme}.svg`, render(track, theme));
+    // A new song or status goes out right away; the same one is only redrawn every REDRAW, to move the playhead.
+    const label = (s) => s.match(/aria-label="([^"]*)"/)?.[1], last = `${out}/dark.svg`;
+    const same = existsSync(last) && Date.now() - statSync(last).mtimeMs < REDRAW && label(readFileSync(last, "utf8")) === label(render(track, "dark"));
+    if (!same) for (const theme of Object.keys(THEMES)) writeFileSync(`${out}/${theme}.svg`, render(track, theme));
     console.log(`${track.artist} - ${track.title}, ${track.playing ? "playing now" : "played earlier"}`);
     if (!track.playing && !(Date.now() - track.playedAt < QUIET_AFTER)) process.exitCode = 3;
   } else {

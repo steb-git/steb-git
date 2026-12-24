@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 # Draws the bar, then keeps refreshing it while music is playing.
 set -euo pipefail
-every=${EVERY:-180}   # seconds between refreshes
-checks=${CHECKS:-18}  # refreshes per run, about 54 minutes; the timer starts the next run
+every=${EVERY:-60}    # seconds between looks at last.fm
+checks=${CHECKS:-54}  # looks per run, about 54 minutes; the timer starts the next run
 draw=${DRAW:-node .github/now-playing.mjs out}
 
 export GIT_AUTHOR_NAME="github-actions[bot]" GIT_AUTHOR_EMAIL="41898282+github-actions[bot]@users.noreply.github.com"
