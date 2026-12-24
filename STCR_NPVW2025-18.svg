@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="3772" height="1064" viewBox="0 0 1886 532" preserveAspectRatio="xMidYMid slice">
 <style>
-.sky{animation:drift 1500s steps(36000) infinite}
+.sky{animation:drift 450s steps(10800) infinite}
 @keyframes drift{to{transform:translateX(-3772px)}}
 .tree{transform-origin:0 532px;animation:lean228_80 9.5000s steps(4) 0.0000s infinite}
 .k path{fill:none;stroke:#2c2c2c;stroke-width:2.7;opacity:0.52}
