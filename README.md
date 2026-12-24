@@ -1,5 +1,15 @@
 <p align=right><sub>CANON EOS 1000D &Tab;&nbsp;&nbsp;&nbsp; f/3.5 &Tab;&nbsp;&nbsp;&nbsp;  1/500 &Tab;&nbsp;&nbsp;&nbsp; ISO 800 </sub></p>
 <img width="3888" height="1097" alt="STCR_NPVW2025-18" src="https://github.com/user-attachments/assets/bb3dab24-4dd5-42d8-99e8-0812c9dccbaa"> 
+
+<p align=center>
+  <a href="https://www.last.fm/user/the_steb">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="https://lastfm-recently-played.jeffreyca.workers.dev/svg?user=the_steb&amp;count=1&amp;header=0&amp;profile=off&amp;width=400&amp;theme=dark">
+      <img alt="what i'm listening to on last.fm" src="https://lastfm-recently-played.jeffreyca.workers.dev/svg?user=the_steb&amp;count=1&amp;header=0&amp;profile=off&amp;width=400&amp;theme=light">
+    </picture>
+  </a>
+</p>
+
 <h1 align=center>hallo, name's steb.</h1>
 
 sophomore tech nerd, part time educator+linguist, lensman that makes wonky _boop-beep_ stuff, niche mods using reverse engineering for games that never sees the light of day, codebases for my artworks, automations, and anything in between.
