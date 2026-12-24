@@ -3,7 +3,7 @@
     <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/steb-git/steb-git/main/header-dark.svg">
     <img align=left alt="hallo, name's steb." src="https://raw.githubusercontent.com/steb-git/steb-git/main/header-light.svg">
   </picture>
-  <br><sub>CANON&nbsp;EOS&nbsp;1000D&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;f/3.5&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;1/500&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;ISO&nbsp;800</sub>
+  <img alt="" src="https://raw.githubusercontent.com/steb-git/steb-git/main/header-spacer.svg"><sub>CANON&nbsp;EOS&nbsp;1000D&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;f/3.5&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;1/500&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;ISO&nbsp;800</sub>
 </p>
 <img width="3888" height="1097" alt="STCR_NPVW2025-18" src="https://github.com/user-attachments/assets/bb3dab24-4dd5-42d8-99e8-0812c9dccbaa"> 
 
