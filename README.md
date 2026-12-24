@@ -1,6 +1,8 @@
 <p align=right>
   <img align=top alt="" src="https://raw.githubusercontent.com/steb-git/steb-git/main/header-spacer.svg">
   <picture>
+    <source media="(min-width: 1195px) and (max-width: 1279px) and (prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/steb-git/steb-git/main/camera-compact-dark.svg">
+    <source media="(min-width: 1195px) and (max-width: 1279px)" srcset="https://raw.githubusercontent.com/steb-git/steb-git/main/camera-compact-light.svg">
     <source media="(max-width: 1279px) and (prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/steb-git/steb-git/main/camera-phone-dark.svg">
     <source media="(max-width: 1279px)" srcset="https://raw.githubusercontent.com/steb-git/steb-git/main/camera-phone-light.svg">
     <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/steb-git/steb-git/main/camera-dark.svg">
