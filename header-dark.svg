@@ -29,7 +29,7 @@ svg{--from:random(0,23,1);--pick:random(0,7,1);--step:calc(1 + 4*clamp(0,var(--p
 .r{--slot:mod(var(--i)*var(--step) + var(--from),24);--at:calc((var(--slot) + 1)*8s)}
 /* --fish is the first turn the egg takes over. Most numbers are past the last turn, and then it stays away (--on is 0).
    It never reaches the turn before hallo, which is the one the page opens on. */
-svg{--fish:random(0,62,1);--on:clamp(0,21 - var(--fish),1)}
+svg{--fish:random(0,20,1);--on:clamp(0,21 - var(--fish),1)}
 .egg{--at:calc((min(var(--fish),20) + 1)*8s)}
 .r{--here:max(1 - var(--on),min(1,max(var(--slot) - var(--fish) - 2,var(--fish) - var(--slot))))}
 
