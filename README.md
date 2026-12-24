@@ -1,8 +1,8 @@
 <p align=right>
   <img align=top alt="" src="https://raw.githubusercontent.com/steb-git/steb-git/main/header-spacer.svg">
   <picture>
-    <source media="(max-width: 767px) and (prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/steb-git/steb-git/main/camera-phone-dark.svg">
-    <source media="(max-width: 767px)" srcset="https://raw.githubusercontent.com/steb-git/steb-git/main/camera-phone-light.svg">
+    <source media="(max-width: 1279px) and (prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/steb-git/steb-git/main/camera-phone-dark.svg">
+    <source media="(max-width: 1279px)" srcset="https://raw.githubusercontent.com/steb-git/steb-git/main/camera-phone-light.svg">
     <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/steb-git/steb-git/main/camera-dark.svg">
     <img align=absbottom alt="FROM FUJIFILM NPVW 2025, CANON EOS 1000D, f/3.5, 1/500, ISO 800" src="https://raw.githubusercontent.com/steb-git/steb-git/main/camera-light.svg">
   </picture>
