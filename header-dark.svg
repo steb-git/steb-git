@@ -18,8 +18,8 @@ text{fill:#ffffff}
 svg{--from:random(0,13,1);--pick:random(0,5,1);--step:calc(1 + 2*clamp(0,var(--pick) - 0,1) + 2*clamp(0,var(--pick) - 1,1) + 4*clamp(0,var(--pick) - 2,1) + 2*clamp(0,var(--pick) - 3,1) + 2*clamp(0,var(--pick) - 4,1))}
 .r{--at:calc((mod(var(--i)*var(--step) + var(--from),14) + 1)*11s)}
 }
-@keyframes l{0%{transform:translateY(-17px) scale(.7);opacity:0;filter:blur(4px);animation-timing-function:cubic-bezier(.25,1.2,.4,1)}
-0.3636%{transform:none;opacity:1;filter:none}
+@keyframes l{0%{transform:translateY(-17px) scale(.7);opacity:0;filter:blur(4px);animation-timing-function:cubic-bezier(.3,1.5,.5,1);animation-timing-function:linear(0,0.0354,0.1273,0.2559,0.4034,0.5553,0.7003,0.8302,0.9399,1.027,1.091,1.1333,1.1562,1.163,1.1572,1.1421,1.1211,1.097,1.0723,1.0486,1.0275,1.0096,0.9955,0.9851,0.9782,0.9745,0.9734,0.9744,0.9769,0.9803,0.9842,0.9883,0.9921,0.9955,0.9985,1.0008,1.0024,1.0036,1.0042,1.0043,1.0042,1.0038,1.0032,1.0026,1.0019,1)}
+0.5455%{transform:none;opacity:1;filter:none}
 6.5939%{transform:none;opacity:1;filter:none;animation-timing-function:cubic-bezier(.4,0,.8,.7)}
 6.7758%,100%{transform:translateY(17px) scale(.7);opacity:0;filter:blur(4px)}}
 .l{animation:l 165s both infinite;animation-delay:calc(var(--at) + var(--j)*0.045s + 0.22s);transform-box:fill-box;transform-origin:50% 50%}
@@ -40,8 +40,8 @@ svg{--from:random(0,13,1);--pick:random(0,5,1);--step:calc(1 + 2*clamp(0,var(--p
 @keyframes t14{0%{transform:translateX(0px);animation-timing-function:cubic-bezier(.5,0,.15,1)}0.4242%{transform:translateX(56.85px)}6.6667%{transform:translateX(56.85px);animation-timing-function:cubic-bezier(.5,0,.15,1)}7.0909%,100%{transform:translateX(0px)}}
 .t{animation:t0 165s both infinite;animation-delay:calc(var(--at) + 0.1s)}
 /* the name and its comma drop in once, right after hallo */
-@keyframes e{0%{transform:translateY(-17px) scale(.7);opacity:0;filter:blur(4px);animation-timing-function:cubic-bezier(.25,1.2,.4,1)}100%{transform:none;opacity:1;filter:none}}
-.e{animation:e 0.6s backwards;animation-delay:calc(var(--j)*0.045s + 0.22s);transform-box:fill-box;transform-origin:50% 50%}
+@keyframes e{0%{transform:translateY(-17px) scale(.7);opacity:0;filter:blur(4px);animation-timing-function:cubic-bezier(.3,1.5,.5,1);animation-timing-function:linear(0,0.0354,0.1273,0.2559,0.4034,0.5553,0.7003,0.8302,0.9399,1.027,1.091,1.1333,1.1562,1.163,1.1572,1.1421,1.1211,1.097,1.0723,1.0486,1.0275,1.0096,0.9955,0.9851,0.9782,0.9745,0.9734,0.9744,0.9769,0.9803,0.9842,0.9883,0.9921,0.9955,0.9985,1.0008,1.0024,1.0036,1.0042,1.0043,1.0042,1.0038,1.0032,1.0026,1.0019,1)}100%{transform:none;opacity:1;filter:none}}
+.e{animation:e 0.9s backwards;animation-delay:calc(var(--j)*0.045s + 0.22s);transform-box:fill-box;transform-origin:50% 50%}
 @keyframes z0{0%{transform:scale(1);animation-timing-function:cubic-bezier(.5,0,.15,1)}0.4242%{transform:scale(1.24)}6.6667%{transform:scale(1.24);animation-timing-function:cubic-bezier(.5,0,.15,1)}7.0909%,100%{transform:scale(1)}}
 @keyframes z1{0%{transform:scale(1);animation-timing-function:cubic-bezier(.5,0,.15,1)}0.4242%{transform:scale(1.09)}6.6667%{transform:scale(1.09);animation-timing-function:cubic-bezier(.5,0,.15,1)}7.0909%,100%{transform:scale(1)}}
 @keyframes z2{0%{transform:scale(1);animation-timing-function:cubic-bezier(.5,0,.15,1)}0.4242%{transform:scale(1.24)}6.6667%{transform:scale(1.24);animation-timing-function:cubic-bezier(.5,0,.15,1)}7.0909%,100%{transform:scale(1)}}
