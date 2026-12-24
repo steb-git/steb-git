@@ -9,7 +9,7 @@
     <img align=absbottom alt="CANON EOS 1000D, f/3.5, 1/500, ISO 800" src="https://raw.githubusercontent.com/steb-git/steb-git/main/camera-light.svg">
   </picture>
 </p>
-<img width="3888" height="1097" alt="STCR_NPVW2025-18" src="https://github.com/user-attachments/assets/bb3dab24-4dd5-42d8-99e8-0812c9dccbaa"> 
+<img width="3772" height="1064" alt="STCR_NPVW2025-18" src="https://raw.githubusercontent.com/steb-git/steb-git/main/photo.jpg"> 
 
 <p>
 <a href="https://www.last.fm/user/the_steb">
