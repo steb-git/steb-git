@@ -47,7 +47,7 @@ export function render(track, theme, now = Date.now()) {
   const c = THEMES[theme] ?? THEMES.dark;
   const song = track ? `${track.artist} - ${track.title}` : "last.fm isn't answering";
   const status = !track ? ""
-    : track.playing ? "playing now"
+    : track.playing ? "playing now on last.fm"
     : Number.isNaN(track.playedAt) ? "played recently"
     : `played ${ago(now - track.playedAt)} ago`;
   const playing = Boolean(track?.playing);
