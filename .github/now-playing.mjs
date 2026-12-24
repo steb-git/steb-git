@@ -68,6 +68,8 @@ export function render(track, theme, now = Date.now()) {
 }
 
 // node now-playing.mjs <output folder>
+// Exits with 3 when nothing has played for a while, so the refresh loop can stop.
+const QUIET_AFTER = 15 * 60000;
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   const out = process.argv[2] ?? "out";
   const res = await fetch(SOURCE, { signal: AbortSignal.timeout(20000) }).catch(() => null);
@@ -76,7 +78,9 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
     mkdirSync(out, { recursive: true });
     for (const theme of Object.keys(THEMES)) writeFileSync(`${out}/${theme}.svg`, render(track, theme));
     console.log(`${track.artist} - ${track.title}, ${track.playing ? "playing now" : "played earlier"}`);
+    if (!track.playing && !(Date.now() - track.playedAt < QUIET_AFTER)) process.exitCode = 3;
   } else {
     console.log("::warning::couldn't read last.fm, keeping the old bar");
+    process.exitCode = 3;
   }
 }
