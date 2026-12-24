@@ -18,5 +18,10 @@
 
 <p align=justify>sophomore tech nerd, part time educator+linguist, lensman that makes wonky <i>boop-beep</i> stuff, niche mods using reverse engineering for games that never sees the light of day, codebases for my artworks, automations, and anything in between.</p>
 
-<!-- the only normal space is before "Connections", so justifying the line pushes it to the right edge. the invisible image makes the line count as full. -->
-<p align=justify>..but&#8197;seriously,&#8197;you&#8197;should&#8197;check&#8197;out&#8197;<a href="https://github.com/steb-git/custom-game-activity">this&#8197;repo</a>&#8197;if&#8197;that's&#8197;what&#8197;you're&#8197;looking&#8197;for. Connections&#8197;open. <img width="100%" alt="" src="https://raw.githubusercontent.com/steb-git/steb-git/main/line-end.svg"></p>
+<p>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/steb-git/steb-git/main/connections-dark.svg">
+    <img align=right alt="Connections open." src="https://raw.githubusercontent.com/steb-git/steb-git/main/connections-light.svg">
+  </picture>
+  ..but seriously, you should check out <a href="https://github.com/steb-git/custom-game-activity">this repo</a> if that's what you're looking for.
+</p>
