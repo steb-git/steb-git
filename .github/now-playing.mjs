@@ -12,7 +12,7 @@ const SONG_SECONDS = 240;
 
 // The squiggle in the played part: height of each bump and length of one full wave, in px.
 const BUMP = 1.5;
-const WAVE = 16;
+const WAVE = 14;
 
 const THEMES = {
   dark: { text: "#e6edf3", dim: "#9198a1", line: "#3d444d" },
@@ -53,8 +53,8 @@ export function ago(ms) {
 }
 
 // One long wave; it trails behind the dot and is cut off where the bar starts.
-const squiggle = (color, length = 1600) =>
-  `<svg class="w" xmlns="http://www.w3.org/2000/svg" width="${length}" height="10"><path d="M0 5q${WAVE / 4} ${-2 * BUMP} ${WAVE / 2} 0${`t${WAVE / 2} 0`.repeat((2 * length) / WAVE - 1)}" fill="none" stroke="${color}" stroke-width="2" /></svg>`;
+const squiggle = (color, waves = Math.ceil(1600 / WAVE)) =>
+  `<svg class="w" xmlns="http://www.w3.org/2000/svg" width="${waves * WAVE}" height="10"><path d="M0 5q${WAVE / 4} ${-2 * BUMP} ${WAVE / 2} 0${`t${WAVE / 2} 0`.repeat(2 * waves - 1)}" fill="none" stroke="${color}" stroke-width="2" /></svg>`;
 
 export function render(track, theme, now = Date.now()) {
   const c = THEMES[theme] ?? THEMES.dark;
