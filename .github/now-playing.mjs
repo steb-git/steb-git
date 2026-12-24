@@ -14,7 +14,7 @@ const SONG_SECONDS = 240;
 // and how many seconds it takes to flow by one wave (lower is faster).
 const BUMP = 1.5;
 const WAVE = 14;
-const FLOW = 0.8;
+const FLOW = 2;
 
 const THEMES = {
   dark: { text: "#e6edf3", dim: "#9198a1", line: "#3d444d" },
