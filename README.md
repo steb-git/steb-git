@@ -15,8 +15,8 @@
 <a href="https://raw.githubusercontent.com/steb-git/steb-git/main/STCR_NPVW2025-18.jpg"><picture><source media="(max-width: 767px)" srcset="https://raw.githubusercontent.com/steb-git/steb-git/main/STCR_NPVW2025-18-phone.svg"><img width="100%" alt="STCR_NPVW2025-18" src="https://raw.githubusercontent.com/steb-git/steb-git/main/STCR_NPVW2025-18.svg"></picture></a>
 <a href="https://www.last.fm/user/the_steb">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/steb-git/steb-git/now-playing/dark.svg">
-    <img width="100%" alt="what i'm listening to on last.fm" src="https://raw.githubusercontent.com/steb-git/steb-git/now-playing/light.svg">
+    <source media="(prefers-color-scheme: dark)" srcset="https://now-playing.steb-git.workers.dev/dark.svg">
+    <img width="100%" alt="what i'm listening to on last.fm" src="https://now-playing.steb-git.workers.dev/light.svg">
   </picture>
 </a>
 </p>
