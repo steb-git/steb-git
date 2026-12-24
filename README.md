@@ -3,7 +3,11 @@
     <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/steb-git/steb-git/main/header-dark.svg">
     <img align=left alt="hallo, name's steb." src="https://raw.githubusercontent.com/steb-git/steb-git/main/header-light.svg">
   </picture>
-  <img alt="" src="https://raw.githubusercontent.com/steb-git/steb-git/main/header-spacer.svg"><sub>CANON&nbsp;EOS&nbsp;1000D&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;f/3.5&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;1/500&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;ISO&nbsp;800</sub>
+  <img align=top alt="" src="https://raw.githubusercontent.com/steb-git/steb-git/main/header-spacer.svg">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/steb-git/steb-git/main/camera-dark.svg">
+    <img align=absbottom alt="CANON EOS 1000D, f/3.5, 1/500, ISO 800" src="https://raw.githubusercontent.com/steb-git/steb-git/main/camera-light.svg">
+  </picture>
 </p>
 <img width="3888" height="1097" alt="STCR_NPVW2025-18" src="https://github.com/user-attachments/assets/bb3dab24-4dd5-42d8-99e8-0812c9dccbaa"> 
 
@@ -16,12 +20,12 @@
 </a>
 </p>
 
-<p align=justify>sophomore tech nerd, part time educator+linguist, lensman that makes wonky <i>boop-beep</i> stuff, niche mods using reverse engineering for games that never sees the light of day, codebases for my artworks, automations, and anything in between.</p>
+<p align=justify>sophomore tech nerd, part time edu&shy;cator+&#8203;linguist, lensman that makes wonky <i>boop-beep</i> stuff, niche mods using reverse engineering for games that never sees the light of day, code&shy;bases for my artworks, auto&shy;mations, and anything in between.</p>
 
 <p>
+  <sub>..but seriously, you should check out <a href="https://github.com/steb-git/custom-game-activity">this repo</a> if that's what you're looking for.</sub>
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/steb-git/steb-git/main/connections-dark.svg">
     <img align=right alt="Connections open." src="https://raw.githubusercontent.com/steb-git/steb-git/main/connections-light.svg">
   </picture>
-  <sub>..but seriously, you should check out <a href="https://github.com/steb-git/custom-game-activity">this repo</a> if that's what you're looking for.</sub>
 </p>
