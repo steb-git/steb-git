@@ -1,5 +1,6 @@
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { pathToFileURL } from "node:url";
+import { crc32, deflateSync } from "node:zlib";
 
 // One-line now playing bar for the GitHub profile README:
 //   |> Artist - Title  ----o--------------  playing now / played 5m ago on last.fm
@@ -55,8 +56,29 @@ export function ago(ms) {
 }
 
 // One long wave; it flows toward the dot, and is cut off there and where the bar starts.
-const squiggle = (color, waves = Math.ceil(1600 / WAVE)) =>
-  `<svg class="w" xmlns="http://www.w3.org/2000/svg" width="${waves * WAVE}" height="10"><path d="M${-WAVE} 5q${WAVE / 4} ${-2 * BUMP} ${WAVE / 2} 0${`t${WAVE / 2} 0`.repeat(2 * waves + 1)}" fill="none" stroke="${color}" stroke-width="2" /></svg>`;
+// It's a picture (4x size, so it stays sharp) because browsers move those smoothly between
+// pixels, while a drawn line this long hops half a pixel at a time.
+function wavePng(color, width, height, scale = 4) {
+  const w = width * scale, h = height * scale, k = (2 * Math.PI) / (WAVE * scale), rgb = color.match(/[0-9a-f]{2}/gi).map((x) => parseInt(x, 16));
+  const y = (x) => h / 2 - BUMP * scale * Math.sin(k * x);
+  // How far each pixel of one wave is from the line decides how solid it is.
+  const tile = WAVE * scale, alpha = Array.from({ length: h }, (_, py) => Array.from({ length: tile }, (_, px) => {
+    let d = Infinity;
+    for (let x = px - 2 * scale; x <= px + 2 * scale; x += 0.25) d = Math.min(d, Math.hypot(x - px - 0.5, y(x) - py - 0.5));
+    return Math.round(255 * Math.min(1, Math.max(0, scale + 0.5 - d))); // the line is 2px thick
+  }));
+  const rows = Buffer.alloc(h * (1 + 4 * w));
+  for (let py = 0; py < h; py++) for (let px = 0; px < w; px++) rows.set([...rgb, alpha[py][px % tile]], py * (1 + 4 * w) + 1 + 4 * px);
+  const chunk = (type, data) => {
+    const body = Buffer.concat([Buffer.from(type), data]), out = Buffer.alloc(body.length + 8);
+    out.writeUInt32BE(data.length); body.copy(out, 4); out.writeUInt32BE(crc32(body), body.length + 4);
+    return out;
+  };
+  const head = Buffer.alloc(13); head.writeUInt32BE(w); head.writeUInt32BE(h, 4); head.set([8, 6], 8);
+  return Buffer.concat([Buffer.from("89504e470d0a1a0a", "hex"), chunk("IHDR", head), chunk("IDAT", deflateSync(rows, { level: 9 })), chunk("IEND", Buffer.alloc(0))]).toString("base64");
+}
+const squiggle = (color, waves = Math.ceil(1200 / WAVE)) =>
+  `<svg class="w" xmlns="http://www.w3.org/2000/svg" width="${waves * WAVE}" height="10"><image x="${-WAVE}" width="${(waves + 1) * WAVE}" height="10" href="data:image/png;base64,${wavePng(color, (waves + 1) * WAVE, 10)}"/></svg>`;
 
 export function render(track, theme, now = Date.now()) {
   const c = THEMES[theme] ?? THEMES.dark;
@@ -94,7 +116,7 @@ export function render(track, theme, now = Date.now()) {
 ${playing ? `@keyframes p{from{transform:translateX(0)}to{transform:translateX(100%)}}
 .m{animation:p ${SONG_SECONDS}s linear -${start}s infinite;animation-delay:random(-${latest}s,0s)}
 @keyframes w{to{transform:translateX(${WAVE}px)}}
-.w path{animation:w ${FLOW}s linear infinite}
+.w image{animation:w ${FLOW}s linear infinite}
 ` : ""}</style>
 <foreignObject width="100%" height="24"><div xmlns="http://www.w3.org/1999/xhtml" class="b${playing ? "" : " d"}"><svg xmlns="http://www.w3.org/2000/svg" width="11" height="12" style="flex:none"><path d="M1.5 1.5 9.5 6l-8 4.5z" fill="none" stroke="${c.text}" stroke-width="1.5" stroke-linejoin="round"/></svg><span class="s">${escapeXml(song)}</span><div class="l"><div class="m">${playing ? squiggle(c.text) : '<div class="f"></div>'}<div class="k"></div><div class="u"></div></div></div><span class="t">${status.replace(" on last.fm", '<span class="o"> on last.fm</span>')}</span></div></foreignObject>
 </svg>`;
