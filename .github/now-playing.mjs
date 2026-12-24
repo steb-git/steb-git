@@ -1,4 +1,4 @@
-import { mkdirSync, writeFileSync } from "node:fs";
+import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { pathToFileURL } from "node:url";
 
 // One-line now playing bar for the GitHub profile README:
@@ -12,6 +12,9 @@ const THEMES = {
   dark: { text: "#e6edf3", dim: "#9198a1", line: "#3d444d" },
   light: { text: "#1f2328", dim: "#59636e", line: "#d1d9e0" },
 };
+
+// Images on GitHub can't load outside files, so the font goes inside each one.
+const INTER = readFileSync(new URL("inter.woff2", import.meta.url)).toString("base64");
 
 const unescapeXml = (s) =>
   s.replace(/&#x([0-9a-f]+);/gi, (_, n) => String.fromCodePoint(parseInt(n, 16)))
@@ -55,7 +58,8 @@ export function render(track, theme, now = Date.now()) {
   // No viewBox: the text keeps its size and only the seekbar stretches.
   return `<svg xmlns="http://www.w3.org/2000/svg" width="100%" height="24" role="img" aria-label="${escapeXml(`${song} ${status}`.trim())}">
 <style>
-.b{display:flex;align-items:center;gap:10px;height:24px;font:13px/24px -apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif;color:${c.text};white-space:nowrap}
+@font-face{font-family:Inter;src:url("data:font/woff2;base64,${INTER}") format("woff2")}
+.b{display:flex;align-items:center;gap:10px;height:24px;font:13px/24px Inter,-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif;color:${c.text};white-space:nowrap}
 .s{min-width:0;overflow:hidden;text-overflow:ellipsis}
 .l{flex:1 0 40px;height:2px;border-radius:1px;background:${c.line};position:relative}
 .f{position:absolute;left:0;top:0;height:2px;border-radius:1px;background:${c.text};width:${playing ? "40%" : "100%"}}
