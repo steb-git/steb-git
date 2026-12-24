@@ -11,7 +11,7 @@
 </p>
 
 <p>
-<img width="3772" height="1064" alt="STCR_NPVW2025-18" src="https://raw.githubusercontent.com/steb-git/steb-git/main/photo.jpg">
+<img width="3772" height="1064" alt="STCR_NPVW2025-18" src="https://raw.githubusercontent.com/steb-git/steb-git/main/STCR_NPVW2025-18.jpg">
 <a href="https://www.last.fm/user/the_steb">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/steb-git/steb-git/now-playing/dark.svg">
