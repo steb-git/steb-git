@@ -21,7 +21,7 @@
 </a>
 </p>
 
-sophomore tech nerd, visual artist, part time educator+linguist, lensman, dr. pepper connoisseur that makes wonky _boop-beep_ stuff, niche mods using reverse engineering for games that never sees the light of day, codebases for my artworks, automations, and anything in between.
+sophomore tech nerd, visual artist, part time educator+linguist, lensman, dr. pepper connoisseur that makes wonky _boop-beep_ stuff, niche mods using reverse engineering for games that never see the light of day, codebases for my artworks, automations, and anything in between.
 
 <p>
   <sub>..but seriously, you should check out <a href="https://github.com/steb-git/custom-game-activity">this repo</a> if that's what you're looking for.</sub>
